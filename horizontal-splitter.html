@@ -25,7 +25,12 @@
             x-ref="panel1" 
             :style="`width: ${panel1Size}px; padding-right: ${splitterSize}px;`" 
             class="relative h-full" 
-            :class="mouseDown ? 'select-none' : ''">
+            :class="mouseDown ? 'select-none pointer-events-none' : ''">
+
+            <!-- Panel 1 Content goes here -->
+            <div class="bg-zinc-400 h-full overflow-hidden">
+   
+            </div>
             
             <div 
                 :style="`width: ${splitterSize}px;`"
@@ -44,22 +49,14 @@
 
             </div>
 
-            
-            <div class="bg-zinc-400 h-full overflow-hidden">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Inventore, placeat et excepturi incidunt atque in recusandae sunt ad, a magnam dignissimos reprehenderit debitis aut rem earum impedit, non nihil dolores.
-                Ipsa rem, ab accusantium cupiditate, ullam praesentium eius ea saepe corporis necessitatibus adipisci alias, dicta doloremque. Sit ipsum minus vero nostrum voluptatibus et molestiae quidem, sunt autem earum, architecto doloribus.
-                Cupiditate eos soluta deserunt, labore qui animi quisquam vitae laboriosam, libero autem voluptatum dolor ullam obcaecati a! Modi, possimus iusto mollitia architecto minus quae aperiam fuga explicabo sint iure. Culpa?
-                Repellat nobis eaque fugit impedit porro, numquam voluptatum odit? Dicta accusantium, iste exercitationem commodi et eligendi perspiciatis a facilis quas eveniet voluptas nostrum eius nisi. Aspernatur fuga libero recusandae eum!
-                Totam alias facilis recusandae inventore! Eveniet iste molestias velit natus hic necessitatibus minima provident eligendi nemo distinctio? Rem necessitatibus odit animi consequatur, totam, repudiandae qui eaque culpa mollitia doloribus minima?
-            </div>
-
         </div>
 
         <div 
             x-ref="panel2" 
-            :style="`width: ${panel2Size}px;`"
-            :class="mouseDown ? 'select-none' : ''">
+            :style="`width: calc(100% - ${panel1Size}px);`"
+            :class="mouseDown ? 'select-none pointer-events-none' : ''">
             
+            <!-- Panel 2 content goes here -->
             <div>
                 b
             </div>
@@ -103,13 +100,6 @@
                     this.panel1Size = Math.min(
                         this.containerSize, 
                         Math.max(minWidth, this.panel1Size + delta)
-                    );
-
-                    // Logic for Panel 2: Clamp between 0 and total container width
-                    // (Note: we subtract delta here because as P1 grows, P2 shrinks)
-                    this.panel2Size = Math.min(
-                        this.containerSize, 
-                        Math.max(0, this.panel2Size - delta)
                     );
                     
                 },
