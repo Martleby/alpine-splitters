@@ -38,14 +38,31 @@
                 @mousedown="mouseDown=true"
                 @mouseup="mouseDown=false">
 
-                <div></div>
+                <div>
+                    <button 
+                        @mousedown.stop=""
+                        @mouseup.stop="panel1Size = containerSize">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-4 text-gray-600 transform rotate-90">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
+                        </svg>
+                    </button>
+                </div>
+                
                 <div>
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-4 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-panelOneWidth="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
                     </svg>
                 </div>
 
-                <div></div>
+                <div>
+                    <button 
+                        @mousedown.stop=""
+                        @mouseup.stop="panel1Size = 0">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-4 text-gray-600 transform -rotate-90">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 15.75 7.5-7.5 7.5 7.5" />
+                        </svg>
+                    </button>
+                </div>
 
             </div>
 
@@ -58,7 +75,7 @@
             
             <!-- Panel 2 content goes here -->
             <div>
-                b
+                
             </div>
 
         </div>
