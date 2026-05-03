@@ -19,7 +19,9 @@
          @mousemove="handleMove" 
          @mouseup="mouseDown=false" 
          @mouseleave="mouseDown=false" 
-         class="flex w-full h-full border overflow-hidden">
+         class="flex w-full h-full border overflow-hidden"
+         :class="mouseDown ? 'cursor-col-resize' : ''"
+         >
 
         <div 
             x-ref="panel1" 
