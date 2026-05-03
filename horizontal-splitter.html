@@ -27,24 +27,23 @@
             class="relative h-full" 
             :class="mouseDown ? 'select-none' : ''">
             
-            <template x-if="mode === 'horizontal'">
-                <div 
-                    :style="`width: ${splitterSize}px;`"
-                    class="absolute flex flex-col items-center justify-between top-0 right-0 bottom-0 bg-zinc-200 cursor-col-resize"
-                    @mousedown="mouseDown=true"
-                    @mouseup="mouseDown=false">
+            <div 
+                :style="`width: ${splitterSize}px;`"
+                class="absolute flex flex-col items-center justify-between top-0 right-0 bottom-0 bg-zinc-200 cursor-col-resize"
+                @mousedown="mouseDown=true"
+                @mouseup="mouseDown=false">
 
-                    <div></div>
-                    <div>
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-4 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-panelOneWidth="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
-                        </svg>
-                    </div>
-
-                    <div></div>
-
+                <div></div>
+                <div>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-4 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-panelOneWidth="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
+                    </svg>
                 </div>
-            </template>
+
+                <div></div>
+
+            </div>
+
             
             <div class="bg-zinc-400 h-full overflow-hidden">
                 Lorem ipsum dolor sit amet consectetur adipisicing elit. Inventore, placeat et excepturi incidunt atque in recusandae sunt ad, a magnam dignissimos reprehenderit debitis aut rem earum impedit, non nihil dolores.
@@ -84,38 +83,9 @@
                 panel2Proportion: 0.75,
                 splitterSize: 20,
                 mouseDown: false,
-                currentConfig: null,
-                configs: {
-
-                    horizontal: {
-
-                        handleMove(e, parent){
-                            const delta = e.movementX;
-                            const minWidth = parent.splitterSize;
-
-                            // Logic for Panel 1: Clamp between minWidth and total container width
-                            parent.panel1Size = Math.min(
-                                parent.containerSize, 
-                                Math.max(minWidth, parent.panel1Size + delta)
-                            );
-
-                            // Logic for Panel 2: Clamp between 0 and total container width
-                            // (Note: we subtract delta here because as P1 grows, P2 shrinks)
-                            parent.panel2Size = Math.min(
-                                parent.containerSize, 
-                                Math.max(0, parent.panel2Size - delta)
-                            );
-
-                        }
-
-                    },
-                    vertical: {}
-
-                },
-
+ 
                 init(){
 
-                    this.currentConfig = this.configs[this.mode]
                     this.handleResize()
 
                     this.$watch('panel1Size', (value) => {this.panel1Proportion = value / this.containerSize} )
@@ -126,7 +96,21 @@
 
                     if(!this.mouseDown) return
 
-                    this.configs[this.mode].handleMove(e, this)
+                    const delta = e.movementX;
+                    const minWidth = this.splitterSize;
+
+                    // Logic for Panel 1: Clamp between minWidth and total container width
+                    this.panel1Size = Math.min(
+                        this.containerSize, 
+                        Math.max(minWidth, this.panel1Size + delta)
+                    );
+
+                    // Logic for Panel 2: Clamp between 0 and total container width
+                    // (Note: we subtract delta here because as P1 grows, P2 shrinks)
+                    this.panel2Size = Math.min(
+                        this.containerSize, 
+                        Math.max(0, this.panel2Size - delta)
+                    );
                     
                 },
 
